@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airpodes Website</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background:#f5f5f5;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+  background:#fff;
+  padding:15px 40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+ 
+/* LEFT */
+
+.brand{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* logo */
+.brand-logo{
+  width:170px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* name */
+.brand-name{
+  font-size: 24px;
+  /* font-weight: 600; */
+  color: #000; /* default black */
+  transition: color 0.4s ease;
+   font-family: 'Pacifico', cursive;
+}
+
+/* underline image */
+.brand-underline{
+  display: none;
+  width: 40px;
+  margin: 4px auto 0;
+}
+
+/* active (blue state) */
+.brand-name.active{
+  color: #2b7cff;
+}
+
+.brand-name.active .brand-underline{
+  display: block;
+}
+
+
+/* CENTER */
+.nav-center{
+  display:flex;
+  align-items:center;
+  gap:35px;
+}
+
+
+
+.nav-center a{
+  position: relative;
+  text-decoration: none;
+  font-weight: 500;
+  color: #000;          /* normal menus */
+  padding-bottom: 22px;
+  font-size: 20px;
+}
+
+/* active menu text color */
+.nav-center a.active{
+  color: #2b7cff;
+}
+
+/* dot — line — dot ONLY for active */
+.nav-center a.active::after{
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+
+  width: 44px;
+  height: 6px;
+
+  background:
+    radial-gradient(circle, #2b7cff 3px, transparent 4px) left,
+    linear-gradient(#2b7cff, #2b7cff) center,
+    radial-gradient(circle, #2b7cff 3px, transparent 4px) right;
+
+  background-size:
+    6px 6px,
+    calc(100% - 12px) 2px,
+    6px 6px;
+
+  background-position:
+    left center,
+    center center,
+    right center;
+
+  background-repeat: no-repeat;
+}
+
+
+/* SEARCH */
+.search-box{
+  display:flex;
+  align-items:center;
+  border:1px solid #ccc;
+  padding:8px 15px;
+  border-radius:8px;
+  width:280px;
+}
+
+.search-box input{
+  border:none;
+  outline:none;
+  width:100%;
+  font-size:14px;
+}
+
+.search-box i{
+  color:#555;
+}
+
+/* RIGHT */
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.nav-right img{
+  width:55px;
+  height:60px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.nav-right i{
+  font-size:22px;
+  color:#2b7cff;
+  cursor:pointer;
+}
+
+
+
+/* Hidden Dropdown Menu */
+.dropdown-menu {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    width: 250px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: none; /* Hidden by default */
+    z-index: 1000;
+}
+
+.dropdown-menu.show {
+    display: block; /* Shown when JS toggles it */
+}
+
+.dropdown-menu h3 {
+    padding: 15px 20px;
+    margin: 0;
+    font-size: 18px;
+}
+
+.dropdown-menu ul {
+    list-style: none;
+    padding: 10px 0;
+    margin: 0;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+}
+
+.dropdown-menu li a:hover {
+    background: #f1f1f1;
+}
+
+.profile-img{
+  width: 50px;
+}
+
+.user-icons{
+  display: flex;
+  align-items: center;
+  gap: 22px; 
+}
+
+.profile-img{
+  width: 65px;
+  height: 62px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+
+}
+
+.icon{
+  font-size: 22px;
+  color: #000;
+  cursor: pointer;
+}
+.icon:hover{
+  color: #FF3B30;
+}
+
+
+.header-icons{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.header-icons i{
+  font-size:25px;
+  cursor:pointer;
+}
+
+.profile{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.menu{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  padding:10px 0 20px;
+  font-size:20px;
+}
+
+.menu a{
+  text-decoration:none;
+  color:#222;
+}
+
+.menu a.active{
+  color:#4caf50;
+}
+
+
+/* FOOTER */
+.footer {
+    background-color: #2f7df6;
+    color: #fff;
+    padding: 40px 20px 20px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-logo {
+    max-width: 200px;
+}
+
+.footer-logo img {
+    width: 80px;
+    border-radius: 50%;
+}
+
+.footer-logo h2 {
+    margin-top: 10px;
+    font-size: 24px;
+     font-weight: 600;
+}
+
+.footer-column {
+    min-width: 200px;
+    margin-bottom: 20px;
+    font-size: 19px;
+}
+
+.footer-column h3 {
+    margin-bottom: 15px;
+    font-size: 19px;
+    /* font-weight: 500; */
+
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 8px;
+    /* font-weight: 500; */
+}
+
+
+.footer-column ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+
+}
+
+.footer-column ul li a:hover {
+    text-decoration: underline;
+}
+
+.footer-column p {
+    margin-bottom: 8px;
+
+}
+
+.social-icons {
+    margin-top: 10px;
+}
+
+.social-icons a {
+    display: inline-block;
+    margin-right: 10px;
+    color: #000;
+    background: #fff;
+    width: 35px;
+    height: 35px;
+    text-align: center;
+    line-height: 35px;
+    border-radius: 50%;
+    font-size: 16px;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.cart-link{
+  color:#000;
+  text-decoration:none;
+}
+
+.cart{
+  font-size:26px;
+  cursor:pointer;
+}
+.footer-bottom a {
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+}
+   
+   .brand1{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* logo */
+.brand1-logo{
+  width:170px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* name */
+.brand-name1{
+  font-size: 30px;
+ 
+  color: #000; /* default black */
+  transition: color 0.4s ease;
+  font-family: 'Pacifico', cursive;
+}
+
+/* underline image */
+.brand1-underline{
+  display: none;
+  width: 40px;
+  margin: 4px auto 0;
+}
+
+/* active (blue state) */
+.brand-name1.active{
+  color:white;
+}
+
+.brand-name1.active .brand-underline{
+  display: block;
+}
+
+/* FOOTER */
+
+
+/* Container */
+.container{
+    background:#fff;
+    border-radius:14px;
+    padding:20px;
+    max-width:1100px;
+    margin:auto;
+}
+
+/* Grid Layout */
+.header,
+.row{
+    display:grid;
+    grid-template-columns:120px 1fr 120px 170px 130px 150px;
+    align-items:center;
+}
+
+/* Header */
+.header{
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:14px;
+    font-weight:600;
+}
+
+/* Product Row */
+.row{
+    padding:18px 0;
+}
+
+/* Product Image */
+.product-img img{
+    width:120px;
+    height:140px;
+    object-fit:contain;
+}
+
+/* Price & Stock */
+.price{
+    color:#1bb55c;
+    font-weight:600;
+}
+
+.stock{
+    color:#1bb55c;
+    font-weight:600;
+}
+
+/* Buttons */
+.btn{
+    background:#2f80ed;
+    color:#fff;
+    border:none;
+    padding:10px 18px;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.btn:hover{
+    background:#1f6de0;
+}
+
+/* Wishlist Row */
+.wishlist{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+/* Input */
+input{
+    padding:8px 12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    width:260px;
+}
+
+/* Copy Button */
+.link-btn{
+    background:#2f80ed;
+    color:#fff;
+    border:none;
+    padding:8px 16px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+/* Clear Wishlist */
+.clear{
+    color:#ff6a3d;
+    font-weight:600;
+    cursor:pointer;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+
+  <!-- HEADER -->
+<nav class="navbar">
+
+   <div class="brand">
+  <img src="logo.png" alt="Logo" class="brand-logo">
+
+  <div class="brand-name" id="brandName">
+    Airnew
+    
+  </div>
+</div>
+
+
+  <!-- CENTER -->
+  <div class="nav-center">
+    <a href="why.html">Home</a>
+    <a href="category1.html">Products</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contactus.html">Contact us</a>
+    <a href="aboutus.html">About us</a>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-box">
+    <input type="text" placeholder="Search">
+    <i class="fas fa-search"></i>
+  </div>
+
+
+   <div class="user-icons" onclick="toggleMenu()">
+    <img src="prof.png" alt="User" class="profile-img"> 
+  <!-- <img src="profile-pic.png" alt="Profile" class="profile-img"> -->
+   <div class="dropdown-menu" id="profileMenu">
+                <h3>My Accounts</h3>
+                <hr>
+                <ul>
+                    <li><a href="personal.html">Personal Information</a></li>
+                    <li><a href="myorder.html">My Order</a></li>
+                    <li><a href="track.html">Tracking Order</a></li>
+                    <li><a href="pwd.html">Password Manager</a></li>
+                    <li><a href="logOut.html">Logout</a></li>
+                </ul>
+            </div>
+
+
+
+  <!-- RIGHT -->
+  <div class="nav-right"> 
+  
+    <a href="wish.html" class="cart-link">
+  <i class="far fa-heart"></i>
+</a>
+
+<a href="checkout.html" class="cart-link">
+  <i class="fas fa-shopping-cart"></i>
+</a>
+
+<a href="bell.html" class="cart-link">
+  <i class="far fa-bell"></i>
+</a>
+
+
+  </div>
+
+</nav>
+
+
+
+<script>
+  const brand = document.getElementById("brandName");
+
+  setInterval(() => {
+    brand.classList.toggle("active");
+  }, 1500); // change every 1.5 seconds
+</script>
+
+
+
+<script>
+function toggleMenu() {
+    const menu = document.getElementById('profileMenu');
+    menu.classList.toggle('show');
+}
+
+// Optional: Close menu if user clicks outside of the profile picture
+window.onclick = function(event) {
+    if (!event.target.matches('.profile-img')) {
+        const dropdowns = document.getElementsByClassName("dropdown-menu");
+        for (let i = 0; i < dropdowns.length; i++) {
+            let openDropdown = dropdowns[i];
+            if (openDropdown.classList.contains('show')) {
+                openDropdown.classList.remove('show');
+            }
+        }
+    }
+}
+
+
+</script>
+<!-- HEADER -->
+
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <div>Product</div>
+        <div>Names</div>
+        <div>Price</div>
+        <div>Date Added</div>
+        <div>Stock Status</div>
+        <div></div>
+    </div>
+
+    <!-- Product Row -->
+    <div class="row">
+        <div class="product-img">
+            <img src="order.png" alt="Product">
+        </div>
+        <div>Airpad Pro Earband</div>
+        <div class="price">$29</div>
+        <div>22 August 2025</div>
+        <div class="stock">InStock</div>
+        <div>
+            <button class="btn" onclick="location.href='checkout.html'">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- Wishlist Row -->
+    <div class="row">
+        <div></div>
+
+        <div class="wishlist">
+            <strong>Wishlist link</strong>
+            <input type="text" value="http://example.com" readonly>
+            <button class="link-btn">Copy link</button>
+        </div>
+
+        <div></div>
+        <div></div>
+
+        <div class="clear">Clear Wishlist</div>
+
+        <div>
+             <button class="btn" onclick="location.href='checkout.html'">Add to Cart</button>
+        </div>
+    </div>
+
+</div>
+
+    <!-- FOOTER -->
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="brand1">
+  <img src="logo.png" alt="Logo" class="brand1-logo">
+
+  <div class="brand-name1" id="brandName1">
+    airnew
+    <!-- <img src="underline.png" alt="underline" class="brand-underline"> -->
+  </div>
+</div>
+
+
+        <div class="footer-column">
+            <h3>Customer service</h3><br>
+            <ul>
+                <li><a href="#">My Account</a></li><br>
+                <li><a href="#">Checkup</a></li><br>
+                <li><a href="#">FAQ</a></li><br>
+                <li><a href="#">Return</a></li><br>
+            </ul>
+        </div>
+
+        <!-- Company -->
+        <div class="footer-column">
+            <h3>Company</h3><br>
+            <ul>
+                <li><a href="#">About us</a></li><br>
+                <li><a href="#">Blogs</a></li><br>
+                <li><a href="#">Contact us</a></li><br>
+                <li><a href="#">Policy</a></li><br>
+            </ul>
+        </div>
+
+        <!-- Information -->
+        <div class="footer-column">
+            <h3>Our information</h3><br>
+            <ul>
+                <li><a href="#">Privacy</a></li><br>
+                <li><a href="#">Terms & Condition</a></li><br>
+                <li><a href="#">Customer Feedback</a></li><br>
+            </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-column">
+            <h3>Contact</h3><br>
+            <p>Mobile:</strong> 123-456-789</p><br>
+            <p>Email:</strong> Airnew@gmail.com</p><br>
+            <p>Address:</strong> 12, north city - 001</p><br>
+
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <a>© 2025 airnew.co. All rights reserved.</a><br>
+        <p>
+            <br><a href="#">Terms & Conditions</a> | 
+            <a href="#">Privacy Policy</a>
+        </p>
+    </div>
+</footer>
+
+<script>
+  const brand1 = document.getElementById("brandName1");
+
+  setInterval(() => {
+    brand1.classList.toggle("active");
+  }, 1500); // change every 1.5 seconds
+</script>
+
+<!-- FOOTER -->
+</body>
+</html>

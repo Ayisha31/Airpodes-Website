@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airpodes Website</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background:#f5f5f5;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+  background:#fff;
+  padding:15px 40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+ 
+/* LEFT */
+
+.brand{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* logo */
+.brand-logo{
+  width:170px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* name */
+.brand-name{
+  font-size: 24px;
+  /* font-weight: 600; */
+  color: #000; /* default black */
+  transition: color 0.4s ease;
+   font-family: 'Pacifico', cursive;
+}
+
+/* underline image */
+.brand-underline{
+  display: none;
+  width: 40px;
+  margin: 4px auto 0;
+}
+
+/* active (blue state) */
+.brand-name.active{
+  color: #2b7cff;
+}
+
+.brand-name.active .brand-underline{
+  display: block;
+}
+
+
+/* CENTER */
+.nav-center{
+  display:flex;
+  align-items:center;
+  gap:35px;
+}
+
+
+
+.nav-center a{
+  position: relative;
+  text-decoration: none;
+  font-weight: 500;
+  color: #000;          /* normal menus */
+  padding-bottom: 22px;
+  font-size: 20px;
+}
+
+/* active menu text color */
+.nav-center a.active{
+  color: #2b7cff;
+}
+
+/* dot — line — dot ONLY for active */
+.nav-center a.active::after{
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+
+  width: 44px;
+  height: 6px;
+
+  background:
+    radial-gradient(circle, #2b7cff 3px, transparent 4px) left,
+    linear-gradient(#2b7cff, #2b7cff) center,
+    radial-gradient(circle, #2b7cff 3px, transparent 4px) right;
+
+  background-size:
+    6px 6px,
+    calc(100% - 12px) 2px,
+    6px 6px;
+
+  background-position:
+    left center,
+    center center,
+    right center;
+
+  background-repeat: no-repeat;
+}
+
+
+/* SEARCH */
+.search-box{
+  display:flex;
+  align-items:center;
+  border:1px solid #ccc;
+  padding:8px 15px;
+  border-radius:8px;
+  width:280px;
+}
+
+.search-box input{
+  border:none;
+  outline:none;
+  width:100%;
+  font-size:14px;
+}
+
+.search-box i{
+  color:#555;
+}
+
+/* RIGHT */
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.nav-right img{
+  width:55px;
+  height:60px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.nav-right i{
+  font-size:22px;
+  color:#2b7cff;
+  cursor:pointer;
+}
+
+
+
+/* Hidden Dropdown Menu */
+.dropdown-menu {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    width: 250px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: none; /* Hidden by default */
+    z-index: 1000;
+}
+
+.dropdown-menu.show {
+    display: block; /* Shown when JS toggles it */
+}
+
+.dropdown-menu h3 {
+    padding: 15px 20px;
+    margin: 0;
+    font-size: 18px;
+}
+
+.dropdown-menu ul {
+    list-style: none;
+    padding: 10px 0;
+    margin: 0;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+}
+
+.dropdown-menu li a:hover {
+    background: #f1f1f1;
+}
+
+.profile-img{
+  width: 50px;
+}
+
+.user-icons{
+  display: flex;
+  align-items: center;
+  gap: 22px; 
+}
+
+.profile-img{
+  width: 65px;
+  height: 62px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+
+}
+
+.icon{
+  font-size: 22px;
+  color: #000;
+  cursor: pointer;
+}
+.icon:hover{
+  color: #FF3B30;
+}
+
+
+.header-icons{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.header-icons i{
+  font-size:25px;
+  cursor:pointer;
+}
+
+.profile{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.menu{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  padding:10px 0 20px;
+  font-size:20px;
+}
+
+.menu a{
+  text-decoration:none;
+  color:#222;
+}
+
+.menu a.active{
+  color:#4caf50;
+}
+
+
+/* FOOTER */
+.footer {
+    background-color: #2f7df6;
+    color: #fff;
+    padding: 40px 20px 20px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-logo {
+    max-width: 200px;
+}
+
+.footer-logo img {
+    width: 80px;
+    border-radius: 50%;
+}
+
+.footer-logo h2 {
+    margin-top: 10px;
+    font-size: 24px;
+     font-weight: 600;
+}
+
+.footer-column {
+    min-width: 200px;
+    margin-bottom: 20px;
+    font-size: 19px;
+}
+
+.footer-column h3 {
+    margin-bottom: 15px;
+    font-size: 19px;
+    /* font-weight: 500; */
+
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 8px;
+    /* font-weight: 500; */
+}
+
+
+.footer-column ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+
+}
+
+.footer-column ul li a:hover {
+    text-decoration: underline;
+}
+
+.footer-column p {
+    margin-bottom: 8px;
+
+}
+
+.social-icons {
+    margin-top: 10px;
+}
+
+.social-icons a {
+    display: inline-block;
+    margin-right: 10px;
+    color: #000;
+    background: #fff;
+    width: 35px;
+    height: 35px;
+    text-align: center;
+    line-height: 35px;
+    border-radius: 50%;
+    font-size: 16px;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.footer-bottom a {
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+}
+   
+   .brand1{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* logo */
+.brand1-logo{
+  width:170px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* name */
+.brand-name1{
+  font-size: 30px;
+ 
+  color: #000; /* default black */
+  transition: color 0.4s ease;
+  font-family: 'Pacifico', cursive;
+}
+
+/* underline image */
+.brand1-underline{
+  display: none;
+  width: 40px;
+  margin: 4px auto 0;
+}
+
+/* active (blue state) */
+.brand-name1.active{
+  color:white;
+}
+
+.brand-name1.active .brand-underline{
+  display: block;
+}
+
+/* FOOTER */
+
+
+.hero{
+  max-width:1200px;
+  margin:40px auto;
+  background:#fff;
+  border-radius:20px;
+  padding:50px;
+  display:grid;
+  grid-template-columns:1.3fr 1fr;
+  align-items:center;
+  gap:40px;
+}
+
+/* LEFT */
+.hero h1{
+  font-size:44px;
+  color:#2b7cff;
+  margin-bottom:20px;
+}
+.hero p{
+  font-size:16px;
+  color:#444;
+  max-width:520px;
+  margin-bottom:30px;
+}
+
+/* BUTTONS */
+.hero-actions{
+  display:flex;
+  align-items:center;
+  gap:30px;
+  margin-bottom:25px;
+}
+.btn-primary{
+  background:#2b7cff;
+  color:#fff;
+  border:none;
+  padding:12px 28px;
+  border-radius:30px;
+  font-size:15px;
+  cursor:pointer;
+  box-shadow:0 6px 15px rgba(43,124,255,.3);
+}
+.btn-link{
+  /* background:none; */
+  background:white;
+  color:black;
+  border:none;
+  font-size:16px;
+  cursor:pointer;
+  position:relative;
+}
+.btn-link::after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:2px;
+  background:#000;
+  bottom:-4px;
+  left:0;
+}
+
+
+/* AVATARS */
+.avatars{
+  display:flex;
+  align-items:center;
+}
+.avatars img{
+  width:105px;
+  height:95px;
+  border-radius:50%;
+  border:3px solid #812e2e;
+  margin-left:-12px;
+}
+
+.avatars span{
+  width:45px;
+  height:55px;
+  border-radius:50%;
+  border:1px solid #000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-left:-12px;
+  background:#fff;
+  font-weight:600;
+}
+
+/* RIGHT IMAGE */
+.hero img{
+  width: 100%;
+  height: 360px;          /* adjust as needed */
+  object-fit: cover;     /* prevents stretching */
+  border-radius: 20px;
+}
+
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+  .hero-actions{
+    justify-content:center;
+  }
+  .avatars{
+    justify-content:center;
+  }
+}
+
+/* ================= SECTION ================= */
+
+.section{
+  max-width:1200px;
+  margin:70px auto;
+}
+.section h2{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+/* WHY CHOOSE */
+.features{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.feature{
+  background:#fff;
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+}
+.feature img{
+  width:200px;
+  height: 200px;
+  margin-bottom:10px;
+}
+.feature p{
+  font-size:14px;
+}
+
+/* PRODUCTS */
+
+.title {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 28px;
+}
+
+.card-container {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+}
+
+.card {
+  background: #fff;
+  width: 300px;
+  border: 1px solid #000;
+  border-radius: 10px;
+  padding: 20px;
+  position: relative;
+  text-align: center;
+}
+
+.wishlist {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  font-size: 22px;
+  color: #2f80ed;
+  cursor: pointer;
+}
+
+.offer {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.card h3 {
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.card img {
+  width: 180px;
+  height: auto;
+  margin: 15px 0;
+}
+
+.price {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cart {
+  font-size: 24px;
+}
+
+button {
+  background: #2f80ed;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.avatars {
+  display: flex;
+}
+
+.avatars img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  margin-left: -8px;
+}
+/* OFFER */
+.offer-section{
+  width: 100vw;                 /* FULL screen width */
+  margin: 60px 0;
+  padding: 40px 20px;
+  text-align: center;
+  border-top: 2px solid #000;
+  border-bottom: 2px solid #000;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+
+.offer-section h2{
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.offer-section h3{
+  font-size: 26px;
+  font-weight: 600;
+  color: #00d100; /* green text */
+  margin-bottom: 25px;
+}
+
+.offer-section p{
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #000;
+}
+
+
+/* FAQ */
+
+.faq-container{
+  max-width: 900px;
+  margin: 40px auto;
+  border: 2px solid #000;
+  border-radius: 15px;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+details{
+  padding: 20px 0;
+  border-bottom: 2px dotted #000;
+}
+
+details:last-child{
+  border-bottom: none;
+}
+
+summary{
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* remove default arrow */
+summary::-webkit-details-marker{
+  display: none;
+}
+
+/* custom arrow */
+summary::after{
+  content: "⌄";
+  font-size: 22px;
+  transition: transform 0.3s;
+}
+
+/* rotate arrow when open */
+details[open] summary::after{
+  transform: rotate(180deg);
+}
+
+details p{
+  margin-top: 15px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;}
+  .features{grid-template-columns:repeat(2,1fr);}
+  .products{grid-template-columns:1fr;}
+}
+.hero-avatar{
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.cart-link{
+  color:#000;
+  text-decoration:none;
+}
+
+.cart{
+  font-size:26px;
+  cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+  <!-- LEFT -->
+  <!-- <div class="nav-left">
+    <img src="logo.png" alt="Logo">
+    <div class="brand">Airnew</div>
+  </div> -->
+
+   <div class="brand">
+  <img src="logo.png" alt="Logo" class="brand-logo">
+
+  <div class="brand-name" id="brandName">
+    Airnew
+    <!-- <img src="underline.png" alt="underline" class="brand-underline"> -->
+  </div>
+</div>
+
+ <!-- CENTER -->
+  <div class="nav-center">
+    <a href="why.html"   class="active">Home</a>
+    <a href="category1.html">Products</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contactus.html">Contact us</a>
+    <a href="aboutus.html">About us</a>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-box">
+    <input type="text" placeholder="Search">
+    <i class="fas fa-search"></i>
+  </div>
+
+  <a href="register.html" style="
+  display:inline-block;
+  background:#2b7cff;
+  color:#fff;
+  padding:12px 32px;
+  font-size:18px;
+  font-weight:500;
+  border-radius:20px;
+  text-decoration:none;
+  font-family:'Poppins', sans-serif;
+">
+  Register
+</a>
+
+
+  <!-- RIGHT -->
+
+  <!-- <div class="nav-right"> 
+   
+    <i class="far fa-heart"></i>
+    <i class="fas fa-shopping-cart"></i>
+    <i class="far fa-bell"></i>
+  </div> -->
+
+</nav>
+
+
+
+<script>
+  const brand = document.getElementById("brandName");
+
+  setInterval(() => {
+    brand.classList.toggle("active");
+  }, 1500); // change every 1.5 seconds
+</script>
+
+
+
+<script>
+function toggleMenu() {
+    const menu = document.getElementById('profileMenu');
+    menu.classList.toggle('show');
+}
+
+// Optional: Close menu if user clicks outside of the profile picture
+window.onclick = function(event) {
+    if (!event.target.matches('.profile-img')) {
+        const dropdowns = document.getElementsByClassName("dropdown-menu");
+        for (let i = 0; i < dropdowns.length; i++) {
+            let openDropdown = dropdowns[i];
+            if (openDropdown.classList.contains('show')) {
+                openDropdown.classList.remove('show');
+            }
+        }
+    }
+}
+
+
+</script>
+
+
+<!-- HERO -->
+
+
+<section class="hero">
+
+  <!-- LEFT CONTENT -->
+  <div>
+    <h1>Magic like you’ve never heard</h1>
+    <p>
+      AirPods deliver an effortless wireless experience, rich high-quality
+      sound, and magical setup — all in a lightweight, in-ear design.
+    </p>
+
+    <div class="hero-actions">
+     <button onclick="location.href='category1.html'">Explore Now</button>
+      <button onclick="location.href='contactus.html'">Enquiry</button>
+    </div>
+
+    <div class="avatars">
+      
+      <img src="pic.jpeg" class="hero-avatar">
+   
+    </div>
+  </div>
+
+  <!-- RIGHT IMAGE -->
+  <img src="w1.png" alt="AirPods">
+
+</section>
+
+
+<!-- WHY CHOOSE -->
+<section class="section">
+  <h2>Why Choose Us</h2>
+  <div class="features">
+    <div class="feature">
+      <img src="w11.png">
+      <p>High Quality Products</p>
+    </div>
+    <div class="feature">
+      <img src="w12.png">
+      <p>Trusted Platform</p>
+    </div>
+    <div class="feature">
+      <img src="w13.png">
+      <p>Fast & Reliable Delivery</p>
+    </div>
+    <div class="feature">
+      <img src="w14.png">
+      <p>Easy & Secure Payments</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+ 
+  <h1 class="title">Popular collections</h1>
+
+  <div class="card-container">
+
+    <!-- Card 1 -->
+    <div class="card">
+      <i class="fa-regular fa-heart wishlist"></i>
+
+      <p class="offer">25% Big Offer Coming Soon</p>
+      <h3>Airpad Pro</h3>
+
+      <img src="w21.png" alt="Airpad Pro">
+
+      <p class="price">$29</p>
+
+      <div class="card-footer">
+        
+
+        <a href="checkout.html" class="cart-link"><i class="fa-solid fa-cart-shopping cart"></i></a>
+
+       <button onclick="location.href='checkout.html'">Buy Now</button>
+
+        <div class="avatars">
+         <img src="pic.jpeg">
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <i class="fa-regular fa-heart wishlist"></i>
+
+      <p class="offer">25% Big Offer Coming Soon</p>
+      <h3>Airpad Max</h3>
+
+      <img src="w22.png" alt="Airpad Max">
+
+      <p class="price">$35</p>
+
+      <div class="card-footer">
+       <a href="checkout.html" class="cart-link"><i class="fa-solid fa-cart-shopping cart"></i></a>
+       <button onclick="location.href='checkout.html'">Buy Now</button>
+
+        <div class="avatars">
+          <img src="pic.jpeg">
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <i class="fa-regular fa-heart wishlist"></i>
+
+      <p class="offer">25% Big Offer Coming Soon</p>
+      <h3>Airpad 3rd Generation</h3>
+
+      <img src="w23.png" alt="Airpad 3rd">
+
+      <p class="price">$43</p>
+
+      <div class="card-footer">
+       <a href="checkout.html" class="cart-link"><i class="fa-solid fa-cart-shopping cart"></i></a>
+       <button onclick="location.href='checkout.html'">Buy Now</button>
+
+        <div class="avatars">
+          <img src="pic.jpeg">
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<!-- OFFER -->
+ <section class="offer-section">
+  <h2>Special offer & discounts</h2>
+
+  <h3>25% The Big Offer Arrival Coming Soon</h3>
+
+  <p>
+    Grab your exclusive deals on our Airdrop platform today!
+    Enjoy massive discounts, exciting rewards, and secure
+    transactions – all designed to give you the best value.
+    Don’t miss out on this golden chance to save big while
+    experiencing fast, easy, and reliable service.
+  </p>
+</section>
+
+
+<!-- FAQ -->
+ <div class="faq-container">
+
+  <details open>
+    <summary>1. What is an Airdrop?</summary>
+    <p>
+      An airdrop is a promotional event where free tokens, coins, or rewards
+      are distributed to users as part of a project’s marketing or growth strategy.
+    </p>
+  </details>
+
+  <details>
+    <summary>2. How can I participate in the airdrop?</summary>
+    <p>
+      Simply sign up on our website, complete the required steps such as
+      verifying your wallet or sharing on social media, and claim your rewards.
+    </p>
+  </details>
+
+  <details>
+    <summary>3. How long does delivery take?</summary>
+    <p>
+      Standard delivery usually takes 3–7 business days. Express delivery
+      takes 1–3 days. Custom items may take extra time.
+    </p>
+  </details>
+
+</div>
+
+    <!-- FOOTER -->
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="brand1">
+  <img src="logo.png" alt="Logo" class="brand1-logo">
+
+  <div class="brand-name1" id="brandName1">
+    airnew
+    <!-- <img src="underline.png" alt="underline" class="brand-underline"> -->
+  </div>
+</div>
+
+
+        <div class="footer-column">
+            <h3>Customer service</h3><br>
+            <ul>
+                <li><a href="#">My Account</a></li><br>
+                <li><a href="#">Checkup</a></li><br>
+                <li><a href="#">FAQ</a></li><br>
+                <li><a href="#">Return</a></li><br>
+            </ul>
+        </div>
+
+        <!-- Company -->
+        <div class="footer-column">
+            <h3>Company</h3><br>
+            <ul>
+                <li><a href="#">About us</a></li><br>
+                <li><a href="#">Blogs</a></li><br>
+                <li><a href="#">Contact us</a></li><br>
+                <li><a href="#">Policy</a></li><br>
+            </ul>
+        </div>
+
+        <!-- Information -->
+        <div class="footer-column">
+            <h3>Our information</h3><br>
+            <ul>
+                <li><a href="#">Privacy</a></li><br>
+                <li><a href="#">Terms & Condition</a></li><br>
+                <li><a href="#">Customer Feedback</a></li><br>
+            </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-column">
+            <h3>Contact</h3><br>
+            <p>Mobile:</strong> 123-456-789</p><br>
+            <p>Email:</strong> Airnew@gmail.com</p><br>
+            <p>Address:</strong> 12, north city - 001</p><br>
+
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <a>© 2025 airnew.co. All rights reserved.</a><br>
+        <p>
+            <br><a href="#">Terms & Conditions</a> | 
+            <a href="#">Privacy Policy</a>
+        </p>
+    </div>
+</footer>
+
+<script>
+  const brand1 = document.getElementById("brandName1");
+
+  setInterval(() => {
+    brand1.classList.toggle("active");
+  }, 1500); // change every 1.5 seconds
+</script>
+
+<!-- FOOTER -->
+</body>
+</html>
